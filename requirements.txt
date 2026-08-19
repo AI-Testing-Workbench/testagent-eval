@@ -1,0 +1,5 @@
+fastapi==0.95.2
+uvicorn==0.22.0
+python-multipart==0.0.8
+python-dotenv==0.21.1
+psutil==5.9.8

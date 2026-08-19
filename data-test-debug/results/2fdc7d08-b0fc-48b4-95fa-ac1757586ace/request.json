@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-08-13T08:21:47.789Z",
+  "project": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug\\results\\2fdc7d08-b0fc-48b4-95fa-ac1757586ace\\workspace",
+  "prompt": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug-cases\\case\\prompt.md",
+  "cli": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug-cases\\testagent.cmd",
+  "command": [
+    "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug-cases\\testagent.cmd",
+    "run",
+    "--format",
+    "json",
+    "--dir",
+    "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug\\results\\2fdc7d08-b0fc-48b4-95fa-ac1757586ace\\workspace",
+    "--model",
+    "fixture/model"
+  ],
+  "model": "fixture/model",
+  "timeout_seconds": 1800,
+  "approved": false
+}

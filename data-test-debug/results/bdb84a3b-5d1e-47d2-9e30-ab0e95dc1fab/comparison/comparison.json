@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-08-13T08:21:48.852Z",
+  "mode": "actual-vs-expected",
+  "strict": false,
+  "verdict": "fail",
+  "root": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug-cases\\case",
+  "actual": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug\\results\\bdb84a3b-5d1e-47d2-9e30-ab0e95dc1fab\\workspace",
+  "expected": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug-cases\\case\\expected",
+  "baseline": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug-cases\\case\\project",
+  "summary": {
+    "expected_files": 1,
+    "actual_files": 1,
+    "missing": 0,
+    "extra": 0,
+    "changed": 1
+  },
+  "missing": [],
+  "extra": [],
+  "changed": [
+    {
+      "path": "answer.txt",
+      "expected": {
+        "size": 7,
+        "hash": "1235f8f435b1d16f7aac442351f2e29ff1bd2b74652392c4accb5ec5565973da"
+      },
+      "actual": {
+        "size": 8,
+        "hash": "a6456ed3bde94789512c42c563637b929da22b9b5611962bd2c8ff63343d8195"
+      },
+      "diff": "--- a/answer.txt\n+++ b/answer.txt\n@@ -1 +1 @@\n-after\n+before"
+    }
+  ],
+  "workspace": {
+    "added": [],
+    "deleted": [],
+    "modified": []
+  },
+  "task": {
+    "prompt": {
+      "file": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug-cases\\case\\prompt.md",
+      "content": "replace answer"
+    },
+    "readme": null,
+    "skill": null
+  }
+}

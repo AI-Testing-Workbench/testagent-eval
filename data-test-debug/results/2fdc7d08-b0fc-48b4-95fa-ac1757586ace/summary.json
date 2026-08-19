@@ -1,0 +1,43 @@
+{
+  "started_at": "2026-08-13T08:21:47.789Z",
+  "project": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug\\results\\2fdc7d08-b0fc-48b4-95fa-ac1757586ace\\workspace",
+  "prompt": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug-cases\\case\\prompt.md",
+  "cli": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug-cases\\testagent.cmd",
+  "command": [
+    "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug-cases\\testagent.cmd",
+    "run",
+    "--format",
+    "json",
+    "--dir",
+    "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\data-test-debug\\results\\2fdc7d08-b0fc-48b4-95fa-ac1757586ace\\workspace",
+    "--model",
+    "fixture/model"
+  ],
+  "model": "fixture/model",
+  "timeout_seconds": 1800,
+  "approved": false,
+  "finished_at": "2026-08-13T08:21:47.849Z",
+  "duration_ms": 71,
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "event_lines": 1,
+  "session_id": null,
+  "changes": {
+    "data_file_path": "changes.json",
+    "markdown_file_path": "changes.md",
+    "summary": {
+      "files": 0,
+      "added": 0,
+      "deleted": 0,
+      "modified": 0,
+      "additions": 0,
+      "deletions": 0
+    }
+  },
+  "metrics": {
+    "file": "E:\\workspace\\testagent-kilo\\packages\\testagent-eval-fastapi\\eval_console\\scripts\\export_dashboard_csv.py",
+    "sessionID": null,
+    "skipped": "session ID not found"
+  }
+}

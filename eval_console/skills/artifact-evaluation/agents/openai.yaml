@@ -1,0 +1,4 @@
+interface:
+  display_name: "Artifact Evaluation"
+  short_description: "Evaluate task outputs against requirements"
+  default_prompt: "Evaluate the supplied task artifacts and return the required Chinese Markdown report."

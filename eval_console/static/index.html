@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TestAgent 评测控制台</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">T</span><div><p class="eyebrow">TESTAGENT · FASTAPI</p><h1>评测控制台</h1></div></div>
+      <div id="cli" class="cli">正在检查 TestAgent CLI…</div>
+    </header>
+    <div class="shell">
+      <aside class="nav">
+        <p class="nav-label">工作区</p>
+        <button class="tab active" data-tab="setup"><span class="tab-icon">设</span><span><strong>项目与配置</strong><small>准备项目、保存配置</small></span></button>
+        <button class="tab" data-tab="jobs"><span class="tab-icon">跑</span><span><strong>跑批任务</strong><small>启动与管理任务</small></span><b id="job-count" class="nav-count">0</b></button>
+        <button class="tab" data-tab="evaluations"><span class="tab-icon">评</span><span><strong>语义评测</strong><small>查看过程与报告</small></span><b id="evaluation-count" class="nav-count">0</b></button>
+        <div class="nav-footer"><span class="live-dot"></span><span>选中任务详情实时更新</span></div>
+      </aside>
+      <main class="workspace">
+        <p id="notice" class="notice" aria-live="polite"></p>
+
+        <section class="view active grid" data-view="setup">
+          <article class="panel">
+            <div class="section-title"><span>1. 准备评测项目</span><span class="step-pill">01 / 03</span></div>
+            <p class="hint">Git、ZIP 或受限的服务端目录。准备后会列出根目录中的可选项目目录和提示词文件；若存在 <code>expected/</code> 参考产物目录，还会进行确定性产物对比。</p>
+            <form id="prepare-form">
+              <label>来源
+                <select id="source" name="source">
+                  <option value="git">Git 仓库</option>
+                  <option value="upload">ZIP 上传</option>
+                  <option value="directory">服务端目录</option>
+                </select>
+              </label>
+              <label id="source-value">Git URL <input name="value" placeholder="https://example.com/case.git" /></label>
+              <label id="source-archive" hidden>ZIP 文件 <input name="archive" type="file" accept=".zip,application/zip" /></label>
+              <button>准备项目</button>
+            </form>
+            <div id="prepared" class="prepared"></div>
+          </article>
+          <article class="panel">
+            <div class="section-title"><span>2. 保存配置</span><span class="step-pill">02 / 03</span></div>
+            <form id="config-form">
+              <input id="config-id" type="hidden" />
+              <label>名称 <input id="name" required maxlength="160" placeholder="登录修复评测" /></label>
+              <label>已准备项目 <select id="project-id" required></select></label>
+              <div class="fields two">
+                <label>待修改项目目录 <select id="project" required disabled><option value="">请先准备项目</option></select></label>
+                <label>提示词文件 <select id="prompt" required disabled><option value="">请先准备项目</option></select></label>
+              </div>
+              <label>期望产物目录（可选）<input id="expected" placeholder="expected" /></label>
+              <p id="layout" class="hint">请先准备项目。系统会自动选择根目录中实际存在的项目目录、提示词文件和期望产物目录。</p>
+              <div class="fields two">
+                <label>README（可选）<input id="readme" placeholder="README.md" /></label>
+                <label>任务 Skill（可选）<input id="skill" placeholder="skills/task/SKILL.md" /></label>
+              </div>
+              <label>模型 <select id="model" required><option value="">正在读取 TestAgent CLI 模型…</option></select></label>
+              <div class="checks">
+                <label class="check"><input id="strict" type="checkbox" /> 严格比较额外文件</label>
+                <label class="check danger"><input id="approve" type="checkbox" /> 自动批准 Agent 权限（仅可信项目）</label>
+              </div>
+              <div class="form-actions">
+                <button>保存配置</button>
+                <button id="start-selected" type="button" class="run" disabled>启动勾选项</button>
+                <button id="start-all" type="button" class="secondary">全部启动</button>
+                <button id="clear" type="button" class="secondary">新建配置</button>
+              </div>
+              <p class="hint">勾选下方已保存配置后点「启动勾选项」，或点「全部启动」直接入队。轮数与开始/截止时间在「跑批任务」页设置。</p>
+            </form>
+            <h3 class="section-title top">已保存配置 <span id="config-count" class="count"></span></h3>
+            <div id="configs" class="list"></div>
+          </article>
+        </section>
+
+        <section class="view hidden" data-view="jobs">
+          <div class="page-head"><div><p class="eyebrow">BATCH RUNNER</p><h2>跑批任务</h2><p class="subtitle">选择已保存的配置，设置批次数后启动评测。点击任务可实时查看运行日志、指标与产物对比。</p></div><span class="step-pill">02 / 03</span></div>
+          <div class="jobs-top">
+            <article class="panel">
+              <div class="section-title"><span>创建跑批</span></div>
+              <form id="queue-form" class="queue">
+                <label class="queue-configs">配置（可多选）
+                  <span id="queue-configs" class="checks-list"></span>
+                </label>
+                <label>轮数 <input id="count" type="number" min="1" max="100" value="1" /></label>
+                <label>开始时间（UTC，可选）<input id="start-at" type="datetime-local" /></label>
+                <label>截止时间（UTC，可选）<input id="deadline" type="datetime-local" /></label>
+                <button class="run">加入队列</button>
+              </form>
+            </article>
+            <article class="panel">
+              <div class="section-title"><span>两轮语义比较</span></div>
+              <p class="hint">选择同一配置中已完成且保留 workspace 的两个任务。候选任务会与参考任务进行确定性对比，再由只读 Judge 生成中文报告。</p>
+              <form id="round-form" class="round">
+                <label>参考轮次 <select id="round-reference" required></select></label>
+                <label>候选轮次 <select id="round-candidate" required></select></label>
+                <button>发起两轮比较</button>
+              </form>
+            </article>
+          </div>
+          <div class="split">
+            <article class="panel">
+              <div class="section-title"><span>任务队列</span></div>
+              <div id="jobs" class="list"></div>
+            </article>
+            <article id="job-detail" class="panel detail"><h2>任务详情</h2><p class="hint">选择一个任务查看日志、指标、文件差异和语义评测。</p></article>
+          </div>
+        </section>
+
+        <section class="view hidden" data-view="evaluations">
+          <div class="page-head"><div><p class="eyebrow">SEMANTIC EVALUATION</p><h2>语义评测</h2><p class="subtitle">评测过程与最终报告会自动保存。选择任一历史记录即可查看 Agent 的实时输出和中文 Markdown 结论。</p></div><span class="step-pill">03 / 03</span></div>
+          <div class="split">
+            <article class="panel">
+              <div class="section-title"><span>评测历史</span></div>
+              <div id="evaluations" class="list"></div>
+            </article>
+            <article id="evaluation-detail" class="panel detail"><h2>评测报告</h2><p class="hint">选择一项评测查看过程和 Markdown 报告。</p></article>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
